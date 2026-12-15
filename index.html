@@ -1,1 +1,989 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>صعيدي لايف - غرف الدردشة الصوتية والألعاب</title>
+<style>
+  :root {
+    --bg-dark: #0c0818;
+    --bg-card: #19132c;
+    --gold: #f5b942;
+    --gold-grad: linear-gradient(135deg, #ffe082, #cf8317);
+    --purple-grad: linear-gradient(135deg, #8e2de2, #4a00e0);
+    --pink-grad: linear-gradient(135deg, #ff3b6b, #ff6a00);
+    --mint: #00d68f;
+    --text-main: #ffffff;
+    --text-muted: #9e96b8;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* الهيدر العلوي */
+  .top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 15px;
+    background: linear-gradient(180deg, #28194d, #110b22);
+    border-bottom: 1px solid rgba(245,185,66,0.25);
+  }
+  .brand-title {
+    font-size: 19px;
+    font-weight: 900;
+    background: var(--gold-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .wallet-pills {
+    display: flex;
+    gap: 8px;
+  }
+  .pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(245,185,66,0.25);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: bold;
+  }
+
+  /* منطقة المحتوى */
+  .main-content {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 74px;
+  }
+  .page {
+    display: none;
+    padding: 12px;
+    animation: fadeIn 0.2s ease;
+  }
+  .page.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* الرئيسية */
+  .hero-banner {
+    background: linear-gradient(135deg, #3b196e, #7c1fd1, #c97b16);
+    border-radius: 16px;
+    padding: 15px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid rgba(255,215,110,0.4);
+    cursor: pointer;
+  }
+  .room-card {
+    background: var(--bg-card);
+    border-radius: 14px;
+    padding: 11px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid rgba(255,255,255,0.07);
+    cursor: pointer;
+  }
+  .room-thumb {
+    width: 58px; height: 58px;
+    border-radius: 14px;
+    background: var(--gold-grad);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .badge-live {
+    background: var(--pink-grad);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: bold;
+  }
+
+  /* المنشورات */
+  .tabs-bar {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding-bottom: 8px;
+  }
+  .tab-item {
+    font-size: 15px;
+    color: var(--text-muted);
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .tab-item.active {
+    color: var(--gold);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 6px;
+  }
+  .post-card {
+    background: var(--bg-card);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .post-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .vip-badge {
+    background: var(--gold-grad);
+    color: #190f00;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 1px 6px;
+    border-radius: 8px;
+  }
+  .gender-badge {
+    background: #1d8cf8;
+    color: #fff;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 1px 6px;
+    border-radius: 8px;
+  }
+
+  /* الألعاب */
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .game-box {
+    background: linear-gradient(145deg, #231845, #140d29);
+    border: 1px solid rgba(245,185,66,0.22);
+    border-radius: 14px;
+    padding: 13px;
+    text-align: center;
+    position: relative;
+    cursor: pointer;
+  }
+  .tag-hot {
+    position: absolute;
+    top: 6px; left: 6px;
+    background: #ff2a5f;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 8px;
+  }
+  .tag-new {
+    position: absolute;
+    top: 6px; left: 6px;
+    background: #00b894;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 8px;
+  }
+  .room-game-strip {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-right: 4px solid var(--gold);
+  }
+
+  /* الأخبار */
+  .msg-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+    text-align: center;
+    font-size: 12px;
+  }
+  .msg-tile {
+    background: var(--bg-card);
+    padding: 10px 4px;
+    border-radius: 12px;
+  }
+  .msg-ico {
+    width: 38px; height: 38px;
+    margin: 0 auto 6px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  /* حسابي */
+  .me-card {
+    background: linear-gradient(180deg, #2d1b57, var(--bg-card));
+    border-radius: 16px;
+    padding: 15px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(245,185,66,0.3);
+  }
+  .me-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .me-avatar {
+    width: 62px; height: 62px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    background: #241942;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+  .wallet-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .wallet-box {
+    background: rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .agency-bar {
+    background: linear-gradient(90deg, #3b1766, #7a1fa2);
+    border: 1px solid rgba(245,185,66,0.4);
+    border-radius: 12px;
+    padding: 11px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+  }
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px 6px;
+    background: var(--bg-card);
+    border-radius: 14px;
+    padding: 14px 6px;
+    text-align: center;
+    font-size: 11px;
+    margin-bottom: 12px;
+  }
+
+  /* الشريط السفلي */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 64px;
+    background: linear-gradient(180deg, #2b1c4a, #130c24);
+    border-top: 2px solid var(--gold);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 100;
+  }
+  .nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 11px;
+    cursor: pointer;
+    gap: 2px;
+  }
+  .nav-btn.active {
+    color: var(--gold);
+    font-weight: bold;
+  }
+
+  /* الغرفة الصوتية الحية */
+  .room-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at top, #2c1952 0%, #0b0717 75%);
+    z-index: 200;
+    display: none;
+    flex-direction: column;
+  }
+  .room-overlay.open { display: flex; }
+
+  .room-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: rgba(0,0,0,0.35);
+  }
+  .live-pill {
+    background: #ff2e63;
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 8px;
+    font-weight: bold;
+    animation: pulse 1.4s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+  }
+  .gift-ticker {
+    margin: 6px 12px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: linear-gradient(90deg, rgba(255,59,107,0.85), rgba(142,45,226,0.85));
+    border: 1px solid var(--gold);
+    font-size: 12px;
+    text-align: center;
+    font-weight: bold;
+  }
+
+  .mics-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px 4px;
+    padding: 6px 10px;
+  }
+  .mic-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+  }
+  .mic-circle {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(255,255,255,0.18);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .mic-circle.active-user {
+    border: 2px solid var(--gold);
+    background: linear-gradient(135deg, #3f2278, #1c1038);
+  }
+  .mic-circle.live-voice {
+    border-color: var(--mint);
+    box-shadow: 0 0 12px var(--mint);
+  }
+  .mic-pts {
+    background: var(--mint);
+    color: #00291a;
+    font-size: 9px;
+    font-weight: 900;
+    padding: 1px 6px;
+    border-radius: 8px;
+    margin-top: -6px;
+  }
+  .mic-lbl {
+    font-size: 10px;
+    color: #e2dcf5;
+    margin-top: 2px;
+    max-width: 58px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .room-chat {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .msg-bubble {
+    background: rgba(0,0,0,0.4);
+    padding: 5px 10px;
+    border-radius: 12px;
+    align-self: flex-start;
+    max-width: 86%;
+  }
+
+  .room-bottom {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 11px;
+    background: rgba(12,8,24,0.96);
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .room-input {
+    flex: 1;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    border-radius: 20px;
+    padding: 8px 13px;
+    color: #fff;
+    font-size: 13px;
+    outline: none;
+  }
+  .r-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    font-size: 17px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .r-btn.gift {
+    background: var(--gold-grad);
+    color: #180e00;
+  }
+
+  /* النوافذ المنبثقة */
+  .sheet {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: #17102b;
+    border-top: 2px solid var(--gold);
+    border-radius: 20px 20px 0 0;
+    padding: 14px;
+    z-index: 300;
+    display: none;
+  }
+  .sheet.open { display: block; }
+  .gift-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .gift-card {
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid transparent;
+    border-radius: 12px;
+    padding: 8px 4px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .gift-card.selected {
+    border-color: #b56bff;
+    background: rgba(181,107,255,0.2);
+  }
+  .btn-primary {
+    background: var(--purple-grad);
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+  <!-- الهيدر -->
+  <div class="top-header">
+    <div class="brand-title">🎙️ صعيدي لايف</div>
+    <div class="wallet-pills">
+      <div class="pill">💎 <span id="top-diamonds">314,100</span></div>
+      <div class="pill">🪙 <span id="top-coins">1,250</span></div>
+    </div>
+  </div>
+
+  <!-- المحتوى -->
+  <div class="main-content">
+
+    <!-- الرئيسية -->
+    <div id="tab-home" class="page active">
+      <div class="hero-banner" onclick="enterLiveRoom('☕ فنجان قهوه ..', 'ID: 1628M')">
+        <div>
+          <div style="font-size:11px; opacity:0.9;">🔥 بث مباشر الآن على صعيدي لايف</div>
+          <div style="font-size:17px; font-weight:900; margin:3px 0;">هات موهبتك وتعالى 🎤</div>
+          <div style="font-size:12px;">ادخل الغرفة الصوتية الآن ←</div>
+        </div>
+        <div style="font-size:38px;">👑</div>
+      </div>
+
+      <div class="room-card" onclick="enterLiveRoom('☕ فنجان قهوه ..', 'ID: 1628M')">
+        <div class="room-thumb">☕</div>
+        <div style="flex:1;">
+          <div style="font-weight:bold; font-size:15px; margin-bottom:4px;">فنجان قهوه ..</div>
+          <div style="display:flex; gap:8px; font-size:11px; color:var(--text-muted); align-items:center;">
+            <span class="badge-live">حي ● 20 مايك</span>
+            <span>السعودية 🇸🇦</span>
+            <span>👥 19</span>
+          </div>
+        </div>
+        <div style="color:var(--gold); font-weight:bold;">دخول ❯</div>
+      </div>
+
+      <div class="room-card" onclick="enterLiveRoom('🚜 استهداف المزرعة', 'ID: 8842')">
+        <div class="room-thumb" style="background:var(--purple-grad);">🐔</div>
+        <div style="flex:1;">
+          <div style="font-weight:bold; font-size:15px; margin-bottom:4px;">استهداف المزرعة وجلد</div>
+          <div style="display:flex; gap:8px; font-size:11px; color:var(--text-muted); align-items:center;">
+            <span class="badge-live">حي ● ألعاب</span>
+            <span>👥 243</span>
+          </div>
+        </div>
+        <div style="color:var(--gold); font-weight:bold;">دخول ❯</div>
+      </div>
+
+      <div class="room-card" onclick="enterLiveRoom('🎙️ كرسي اعتراف - من القلب للقلب', 'ID: 5510')">
+        <div class="room-thumb" style="background:var(--pink-grad);">❤️</div>
+        <div style="flex:1;">
+          <div style="font-weight:bold; font-size:15px; margin-bottom:4px;">كرسي اعتراف من القلب للقلب</div>
+          <div style="display:flex; gap:8px; font-size:11px; color:var(--text-muted); align-items:center;">
+            <span class="badge-live">حي ● دردشة</span>
+            <span>👥 64</span>
+          </div>
+        </div>
+        <div style="color:var(--gold); font-weight:bold;">دخول ❯</div>
+      </div>
+    </div>
+
+    <!-- المنشورات -->
+    <div id="tab-moments" class="page">
+      <div class="tabs-bar">
+        <div class="tab-item active">العامة</div>
+        <div class="tab-item">متابع</div>
+      </div>
+      <div class="post-card">
+        <div class="post-top">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div style="width:38px; height:38px; border-radius:50%; background:var(--purple-grad); display:flex; align-items:center; justify-content:center; font-weight:bold;">م</div>
+            <div>
+              <div style="font-weight:bold; font-size:14px;">
+                محمد <span class="vip-badge">VIP7</span> <span class="gender-badge">♂ 39</span>
+              </div>
+              <div style="font-size:11px; color:var(--text-muted);">الرياض • قبل قليل</div>
+            </div>
+          </div>
+          <button style="background:var(--purple-grad); border:none; color:#fff; padding:4px 12px; border-radius:14px; font-size:12px;">+ تابع</button>
+        </div>
+        <p style="font-size:13px; line-height:1.5;">أهلاً بكم في صعيدي لايف! الغرف شغالة والمايكات مفتوحة للجميع 🔥</p>
+        <div style="display:flex; gap:18px; margin-top:10px; color:var(--text-muted); font-size:13px;">
+          <span onclick="this.innerText='❤️ 22'" style="cursor:pointer;">🤍 21</span>
+          <span>💬 27</span>
+          <span>•••</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- الألعاب -->
+    <div id="tab-games" class="page">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="color:var(--gold);">Fun Game • مركز الألعاب</h3>
+        <span style="font-size:12px; background:rgba(255,255,255,0.08); padding:4px 10px; border-radius:12px;">🪙 <b id="game-coins">1,250</b></span>
+      </div>
+
+      <div class="games-grid">
+        <div class="game-box" onclick="runGame('FISHING', 50)">
+          <span style="font-size:30px; display:block; margin-bottom:4px;">🦈</span>
+          <div style="font-weight:bold; font-size:13px;">FISHING</div>
+        </div>
+        <div class="game-box" onclick="runGame('CRASH', 50)">
+          <span class="tag-hot">Hot</span>
+          <span style="font-size:30px; display:block; margin-bottom:4px;">🚀</span>
+          <div style="font-weight:bold; font-size:13px;">CRASH</div>
+        </div>
+        <div class="game-box" onclick="runGame('GREEDY CAT', 50)">
+          <span class="tag-hot">Hot</span>
+          <span style="font-size:30px; display:block; margin-bottom:4px;">🐱</span>
+          <div style="font-weight:bold; font-size:13px;">GREEDY CAT</div>
+        </div>
+        <div class="game-box" onclick="runGame('LUCKY OLYMPUS', 50)">
+          <span class="tag-new">جديد</span>
+          <span style="font-size:30px; display:block; margin-bottom:4px;">⚡</span>
+          <div style="font-weight:bold; font-size:13px;">LUCKY OLYMPUS</div>
+        </div>
+        <div class="game-box" onclick="runGame('LION OR TIGER', 50)">
+          <span style="font-size:30px; display:block; margin-bottom:4px;">🦁</span>
+          <div style="font-weight:bold; font-size:13px;">LION OR TIGER</div>
+        </div>
+        <div class="game-box" onclick="runGame('CHICKEN CROSS', 50)">
+          <span style="font-size:30px; display:block; margin-bottom:4px;">🐔</span>
+          <div style="font-weight:bold; font-size:13px;">CHICKEN CROSS</div>
+        </div>
+        <div class="game-box" onclick="runGame('SLOT FRENZY', 50)">
+          <span style="font-size:30px; display:block; margin-bottom:4px;">🎰</span>
+          <div style="font-weight:bold; font-size:13px;">SLOT FRENZY</div>
+        </div>
+        <div class="game-box" onclick="runGame('LUDO', 50)">
+          <span style="font-size:30px; display:block; margin-bottom:4px;">🎲</span>
+          <div style="font-weight:bold; font-size:13px;">LUDO</div>
+        </div>
+      </div>
+
+      <div id="game-status" style="background:var(--bg-card); padding:10px; border-radius:12px; text-align:center; font-size:12px; color:var(--gold); margin-bottom:14px;">
+        اضغط على أي لعبة للتجربة (رهان 50 عملة)
+      </div>
+
+      <h4 style="margin-bottom:8px;">اللعب في الغرف</h4>
+      <div class="room-game-strip" onclick="enterLiveRoom('استهداف المزرعة', 'ID: 8842')">
+        <div><b>استهداف المزرعة 🐔🌽🥕</b><div style="font-size:11px; color:var(--text-muted);">بشار</div></div>
+        <span style="color:var(--mint); font-weight:bold; font-size:12px;">243 حي</span>
+      </div>
+      <div class="room-game-strip" style="border-right-color:#ff3b6b;" onclick="enterLiveRoom('الصيني جلاد المزرعه', 'ID: 9921')">
+        <div><b>الصيني جلاد المزرعه 🐟</b><div style="font-size:11px; color:var(--text-muted);">الصيني جلاد المزرعه</div></div>
+        <span style="color:var(--mint); font-weight:bold; font-size:12px;">219 حي</span>
+      </div>
+    </div>
+
+    <!-- الأخبار -->
+    <div id="tab-messages" class="page">
+      <h3 style="margin-bottom:12px;">الأخبار</h3>
+      <div class="msg-grid">
+        <div class="msg-tile"><div class="msg-ico" style="background:#5b21b6;">👤</div>الزوار</div>
+        <div class="msg-tile"><div class="msg-ico" style="background:#b45309;">🔔</div>إشعار</div>
+        <div class="msg-tile"><div class="msg-ico" style="background:#1d4ed8;">📣</div>نشاط</div>
+        <div class="msg-tile"><div class="msg-ico" style="background:#15803d;">➕</div>تقدم بطلبك</div>
+      </div>
+
+      <div style="background:linear-gradient(90deg,#3b1b6b,#221242); padding:11px 12px; border-radius:12px; display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;">
+        <div>
+          <div style="font-weight:bold; font-size:13px;">✨ إطار الصورة الشخصية جاهز</div>
+          <div style="font-size:11px; color:var(--text-muted);">فعّل الإشعارات للحصول عليه</div>
+        </div>
+        <button style="background:var(--purple-grad); border:none; color:#fff; padding:6px 14px; border-radius:16px; font-size:12px;">تفعيل</button>
+      </div>
+
+      <div style="text-align:center; color:var(--text-muted);">
+        <div style="font-size:42px; margin-bottom:6px;">📦</div>
+        <div style="font-size:13px;">لا توجد دردشة</div>
+      </div>
+    </div>
+
+    <!-- حسابي -->
+    <div id="tab-me" class="page">
+      <div class="me-card">
+        <div class="me-head">
+          <div class="me-avatar">👨🏻</div>
+          <div>
+            <div style="font-size:18px; font-weight:bold;">محمد</div>
+            <div style="font-size:11px; color:var(--text-muted); margin:3px 0;">ID: 16967020 • المملكة العربية السعودية</div>
+            <div style="font-size:11px; color:var(--gold);">المعجبون: 1 | تم تابع: 7 | الأصدقاء: 1</div>
+          </div>
+        </div>
+
+        <div class="wallet-row">
+          <div class="wallet-box">
+            <div><div style="font-size:11px; color:var(--text-muted);">Diamonds</div><div style="font-weight:bold;">314,100</div></div>
+            <span style="font-size:22px;">💎</span>
+          </div>
+          <div class="wallet-box">
+            <div><div style="font-size:11px; color:var(--text-muted);">Coins</div><div style="font-weight:bold;" id="me-coins">1,250</div></div>
+            <span style="font-size:22px;">🪙</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="agency-bar" onclick="alert('انضم إلى وكالة صعيدي لايف وابدأ البث والربح!')">
+        <div>
+          <div style="font-weight:bold;">👑 انضم إلى الوكالة وكن مذيعاً</div>
+          <div style="font-size:11px; color:#e6d8ff;">العب معنا واكسب المكافآت</div>
+        </div>
+        <span>❯</span>
+      </div>
+
+      <div class="tools-grid">
+        <div><div style="font-size:22px; margin-bottom:4px;">👥</div>مجموعة</div>
+        <div><div style="font-size:22px; margin-bottom:4px;">🛡️</div>مستوى</div>
+        <div><div style="font-size:22px; margin-bottom:4px;">👑</div>Noble</div>
+        <div><div style="font-size:22px; margin-bottom:4px;">💎</div>مركز VIP</div>
+        <div onclick="switchTab('games', document.querySelectorAll('.nav-btn')[2])" style="cursor:pointer;"><div style="font-size:22px; margin-bottom:4px;">🎮</div>مركز الالعاب</div>
+        <div><div style="font-size:22px; margin-bottom:4px;">🎒</div>الحقيبة</div>
+        <div><div style="font-size:22px; margin-bottom:4px;">🏪</div>المتجر</div>
+        <div><div style="font-size:22px; margin-bottom:4px;">💞</div>العلاقة</div>
+      </div>
+
+      <div style="background:var(--bg-card); border-radius:14px; overflow:hidden; font-size:13px;">
+        <div onclick="enterLiveRoom('🏠 غرفتي - صعيدي لايف', 'ID: 16967020')" style="padding:12px 14px; border-bottom:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; cursor:pointer;">
+          <span>🎙️ غرفتي</span><span>❯</span>
+        </div>
+        <div style="padding:12px 14px; border-bottom:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between;">
+          <span>🪪 بطاقة صعيدي لايف الخاصة بي</span><span>❯</span>
+        </div>
+        <div style="padding:12px 14px; border-bottom:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between;">
+          <span>🎧 خدمة العملاء</span><span>❯</span>
+        </div>
+        <div style="padding:12px 14px; display:flex; justify-content:space-between;">
+          <span>⚙️ الاعدادات</span><span>❯</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- الشريط السفلي -->
+  <div class="bottom-nav">
+    <div class="nav-btn active" onclick="switchTab('home', this)"><span style="font-size:20px;">🏠</span><span>الرئيسية</span></div>
+    <div class="nav-btn" onclick="switchTab('moments', this)"><span style="font-size:20px;">🧭</span><span>المنشورات</span></div>
+    <div class="nav-btn" onclick="switchTab('games', this)"><span style="font-size:20px;">🎲</span><span>الألعاب</span></div>
+    <div class="nav-btn" onclick="switchTab('messages', this)"><span style="font-size:20px;">✉️</span><span>الأخبار</span></div>
+    <div class="nav-btn" onclick="switchTab('me', this)"><span style="font-size:20px;">👤</span><span>حسابي</span></div>
+  </div>
+
+  <!-- شاشة الغرفة الصوتية الحية -->
+  <div id="live-room" class="room-overlay">
+    <div class="room-top">
+      <div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span id="live-room-name" style="font-weight:bold; font-size:15px;">فنجان قهوه ..</span>
+          <span class="live-pill">LIVE</span>
+        </div>
+        <div id="live-room-meta" style="font-size:11px; color:var(--gold);">ID: 1628M • الساعة رقم +100</div>
+      </div>
+      <button onclick="exitLiveRoom()" style="background:rgba(255,255,255,0.15); border:none; color:#fff; width:32px; height:32px; border-radius:50%; font-size:16px;">✕</button>
+    </div>
+
+    <div id="live-ticker" class="gift-ticker">
+      🎙️ بث مباشر على صعيدي لايف — اضغط على أي مايك للصعود أو الفتح
+    </div>
+
+    <div class="mics-grid" id="live-mics"></div>
+
+    <div class="room-chat" id="live-chat">
+      <div class="msg-bubble"><b style="color:var(--gold);">صعيدي لايف:</b> مرحباً بك يا محمد في البث المباشر!</div>
+    </div>
+
+    <div class="room-bottom">
+      <input type="text" id="live-msg-input" class="room-input" placeholder="اكتب رسالة..." onkeypress="if(event.key==='Enter') postRoomChat()">
+      <button class="r-btn" onclick="postRoomChat()">➤</button>
+      <button class="r-btn" id="btn-mic-toggle" onclick="toggleLiveMic()">🎙️</button>
+      <button class="r-btn" onclick="openSheet('sheet-tools')">🎛️</button>
+      <button class="r-btn gift" onclick="openSheet('sheet-gifts')">🎁</button>
+    </div>
+  </div>
+
+  <!-- نافذة الهدايا -->
+  <div id="sheet-gifts" class="sheet">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <b style="color:var(--gold);">🎁 هدايا صعيدي لايف</b>
+      <span onclick="closeSheets()" style="cursor:pointer; font-size:18px;">✕</span>
+    </div>
+    <div class="gift-grid">
+      <div class="gift-card selected" onclick="pickGift(this, '🌹 Rose', 50)">
+        <div style="font-size:24px;">🌹</div><div style="font-size:11px;">Rose</div><div style="font-size:10px; color:var(--gold);">50 🪙</div>
+      </div>
+      <div class="gift-card" onclick="pickGift(this, '🎂 3rd Cake', 100)">
+        <div style="font-size:24px;">🎂</div><div style="font-size:11px;">3rd Cake</div><div style="font-size:10px; color:var(--gold);">100 🪙</div>
+      </div>
+      <div class="gift-card" onclick="pickGift(this, '🎁 Anniversary', 300)">
+        <div style="font-size:24px;">🎁</div><div style="font-size:11px;">Anniversary</div><div style="font-size:10px; color:var(--gold);">300 🪙</div>
+      </div>
+      <div class="gift-card" onclick="pickGift(this, '⚔️ Holy Sword', 500)">
+        <div style="font-size:24px;">⚔️</div><div style="font-size:11px;">Holy Sword</div><div style="font-size:10px; color:var(--gold);">500 🪙</div>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span style="font-size:12px;">الرصيد: <b id="sheet-coins" style="color:var(--gold);">1250</b> 🪙</span>
+      <button class="btn-primary" onclick="sendLiveGift()">إرسال</button>
+    </div>
+  </div>
+
+  <!-- نافذة الأدوات -->
+  <div id="sheet-tools" class="sheet">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <b>الترفيهية وأدوات الغرفة</b>
+      <span onclick="closeSheets()" style="cursor:pointer; font-size:18px;">✕</span>
+    </div>
+    <div class="tools-grid" style="background:transparent; padding:0; margin:0;">
+      <div onclick="sendRedPocket()" style="cursor:pointer;"><div style="font-size:22px;">🧧</div>ظرف أحمر</div>
+      <div onclick="closeSheets(); exitLiveRoom(); switchTab('games', document.querySelectorAll('.nav-btn')[2]);" style="cursor:pointer;"><div style="font-size:22px;">🕹️</div>مركز الألعاب</div>
+      <div onclick="alert('تم تفعيل المؤثر البصري ✨')" style="cursor:pointer;"><div style="font-size:22px;">✨</div>مؤثر بصري</div>
+      <div onclick="alert('تم نسخ رابط البث المباشر 🔗')" style="cursor:pointer;"><div style="font-size:22px;">📤</div>مشاركة</div>
+    </div>
+  </div>
+
+<script>
+  let coins = 1250;
+  let chosenGift = { name: '🌹 Rose', cost: 50 };
+  let micMuted = false;
+
+  const roomMics = [
+    { id: 1, name: 'ماما غزال', pts: 580, ico: '👩🏻', locked: false },
+    { id: 2, name: 'فروتي', pts: 200, ico: '👱🏻‍♀️', locked: false },
+    { id: 3, name: 'همس', pts: 1680, ico: '🧕🏻', locked: false },
+    { id: 4, name: 'أمل', pts: 250, ico: '👩🏻‍🦱', locked: false },
+    { id: 5, name: 'Lamiss', pts: 200, ico: '💃🏻', locked: false },
+    { id: 6, name: 'شموسة', pts: 200, ico: '👸🏻', locked: false },
+    { id: 7, name: 'مقفول', pts: 0, ico: '🔒', locked: true },
+    { id: 8, name: 'مقفول', pts: 0, ico: '🔒', locked: true },
+    { id: 9, name: 'مقفول', pts: 0, ico: '🔒', locked: true },
+    { id: 10, name: 'عائشة', pts: 2350, ico: '🧕🏻', locked: false },
+    { id: 11, name: 'لينا', pts: 0, ico: '👩🏻', locked: false },
+    { id: 12, name: 'منة', pts: 2380, ico: '🧕🏻', locked: false },
+    { id: 13, name: 'Camelia', pts: 250, ico: '👩🏻‍🦰', locked: false },
+    { id: 14, name: 'Manou', pts: 150, ico: '👩🏻', locked: false },
+    { id: 15, name: 'Arwa', pts: 150, ico: '👩🏻', locked: false },
+    { id: 16, name: 'مريم', pts: 0, ico: '👱🏻‍♀️', locked: false },
+    { id: 17, name: 'فرح', pts: 50, ico: '👩🏻', locked: false },
+    { id: 18, name: 'لموش', pts: 0, ico: '👸🏻', locked: false },
+    { id: 19, name: 'يونس', pts: 1300, ico: '🤴🏻', locked: false },
+    { id: 20, name: 'نور', pts: 50, ico: '🧕🏻', locked: false }
+  ];
+
+  function drawRoomMics() {
+    const box = document.getElementById('live-mics');
+    box.innerHTML = '';
+    roomMics.forEach((m, i) => {
+      const hasUser = m.name !== 'فارغ' && !m.locked;
+      const isMe = m.name === 'محمد';
+      box.innerHTML += `
+        <div class="mic-item" onclick="clickMic(${i})">
+          <div class="mic-circle ${hasUser ? 'active-user' : ''} ${(isMe && !micMuted) ? 'live-voice' : ''}">
+            ${m.ico}
+          </div>
+          ${hasUser ? `<div class="mic-pts">${m.pts}</div>` : ''}
+          <div class="mic-lbl">${m.locked ? m.id : m.name}</div>
+        </div>
+      `;
+    });
+  }
+
+  function clickMic(i) {
+    const slot = roomMics[i];
+    if (slot.locked) {
+      slot.locked = false;
+      slot.name = 'فارغ';
+      slot.ico = '🎤';
+      appendRoomChat('النظام', `تم فتح المايك رقم ${slot.id}`);
+    } else if (slot.name === 'فارغ') {
+      roomMics.forEach(s => { if (s.name === 'محمد') { s.name = 'فارغ'; s.ico = '🎤'; s.pts = 0; } });
+      slot.name = 'محمد';
+      slot.ico = '👨🏻';
+      appendRoomChat('محمد', `صعد على المايك رقم ${slot.id} 🎙️`);
+    } else if (slot.name === 'محمد') {
+      slot.name = 'فارغ';
+      slot.ico = '🎤';
+      appendRoomChat('محمد', `نزل من المايك رقم ${slot.id}`);
+    } else {
+      appendRoomChat('النظام', `المايك مشغول بواسطة ${slot.name}`);
+    }
+    drawRoomMics();
+  }
+
+  function switchTab(id, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  }
+
+  function enterLiveRoom(title, meta) {
+    document.getElementById('live-room-name').innerText = title;
+    document.getElementById('live-room-meta').innerText = meta + ' • الساعة رقم +100';
+    document.getElementById('live-room').classList.add('open');
+    drawRoomMics();
+  }
+
+  function exitLiveRoom() {
+    document.getElementById('live-room').classList.remove('open');
+    closeSheets();
+  }
+
+  function postRoomChat() {
+    const inp = document.getElementById('live-msg-input');
+    const val = inp.value.trim();
+    if (!val) return;
+    appendRoomChat('محمد [VIP7]', val);
+    inp.value = '';
+  }
+
+  function appendRoomChat(who, msg) {
+    const chat = document.getElementById('live-chat');
+    const row = document.createElement('div');
+    row.className = 'msg-bubble';
+    row.innerHTML = `<b style="color:var(--gold);">${who}:</b> ${msg}`;
+    chat.appendChild(row);
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function toggleLiveMic() {
+    micMuted = !micMuted;
+    document.getElementById('btn-mic-toggle').innerText = micMuted ? '🔇' : '🎙️';
+    appendRoomChat('النظام', micMuted ? 'تم كتم المايك' : 'المايك مفتوح حي');
+    drawRoomMics();
+  }
+
+  function openSheet(id) {
+    closeSheets();
+    document.getElementById('sheet-coins').innerText = coins;
+    document.getElementById(id).classList.add('open');
+  }
+
+  function closeSheets() {
+    document.querySelectorAll('.sheet').forEach(s => s.classList.remove('open'));
+  }
+
+  function pickGift(el, name, cost) {
+    document.querySelectorAll('.gift-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    chosenGift = { name, cost };
+  }
+
+  function syncCoins() {
+    document.getElementById('top-coins').innerText = coins.toLocaleString();
+    document.getElementById('me-coins').innerText = coins.toLocaleString();
+    document.getElementById('game-coins').innerText = coins.toLocaleString();
+    document.getElementById('sheet-coins').innerText = coins;
+  }
+
+  function sendLiveGift() {
+    if (coins < chosenGift.cost) { alert('رصيد العملات غير كافٍ'); return; }
+    coins -= chosenGift.cost;
+    syncCoins();
+    roomMics[2].pts += chosenGift.cost;
+    drawRoomMics();
+    document.getElementById('live-ticker').innerHTML = `🚀 <b>محمد [VIP7]</b> أرسل <b>${chosenGift.name}</b> في صعيدي لايف!`;
+    appendRoomChat('🎁 هدية', `أرسل محمد ${chosenGift.name} (+${chosenGift.cost})`);
+    closeSheets();
+  }
+
+  function sendRedPocket() {
+    if (coins < 100) { alert('تحتاج 100 عملة للظرف الأحمر'); return; }
+    coins -= 100;
+    syncCoins();
+    closeSheets();
+    document.getElementById('live-ticker').innerHTML = `🧧 <b>محمد</b> وزّع ظرفاً أحمر بقيمة 100 عملة!`;
+    appendRoomChat('🧧 ظرف أحمر', 'تم إرسال ظرف أحمر في الغرفة');
+  }
+
+  function runGame(name, bet) {
+    if (coins < bet) { alert('رصيدك أقل من 50 عملة'); return; }
+    coins -= bet;
+    const win = Math.random() > 0.45;
+    if (win) {
+      const reward = bet * 2;
+      coins += reward;
+      document.getElementById('game-status').innerHTML = `🎉 فزت في <b>${name}</b> وربحت <b>+${reward}</b> 🪙`;
+    } else {
+      document.getElementById('game-status').innerHTML = `😅 حظ أوفر في <b>${name}</b> (-${bet} 🪙)`;
+    }
+    syncCoins();
+  }
+</script>
+</body>
+</html>
 
