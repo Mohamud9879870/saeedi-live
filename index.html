@@ -1,1 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10071f">
+<title>صعيدي لايف | Saeedi Live</title>
+<style>
+:root{--bg:#090514;--panel:#171126;--panel2:#211438;--purple:#8b16ed;--pink:#df3be9;--gold:#c77a24;--gold2:#f6c36a;--muted:#aaa1b9;--line:#342449;--green:#19d7a0}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:#fff;font-family:Tahoma,Arial,sans-serif;min-height:100%;}body{padding-bottom:84px}button,input,textarea{font:inherit}button{border:0;color:inherit;cursor:pointer} .app{max-width:760px;margin:auto;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#57306c 0,transparent 45%),#090514;position:relative;overflow:hidden}
+.top{height:58px;display:flex;align-items:center;justify-content:space-between;padding:8px 16px;position:sticky;top:0;z-index:10;background:linear-gradient(180deg,#211033ed,#160d27e8);backdrop-filter:blur(12px)}
+.brand{font-weight:900;font-size:21px;letter-spacing:.3px}.brand b{color:#e7b2ff}.top-actions{display:flex;gap:8px}.pill{background:#302044;border:1px solid #60447a;border-radius:22px;padding:8px 13px;font-size:13px}.iconbtn{width:38px;height:38px;border-radius:50%;background:#302044;display:grid;place-items:center;font-size:19px}
+.page{display:none;padding:12px 14px 20px;animation:fade .2s}.page.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hero{border-radius:20px;min-height:142px;padding:22px 18px;margin:8px 0 18px;background:linear-gradient(120deg,#25123e,#7b20c5 60%,#ec4fd6);position:relative;overflow:hidden;box-shadow:0 10px 35px #8b16ed44}.hero:after{content:"✦  ✧  ✦";position:absolute;left:8px;bottom:8px;font-size:40px;color:#ffffff33}.hero h2{font-size:23px;margin:0 0 9px}.hero p{margin:0;color:#f4dfff;font-size:13px}.hero .orb{position:absolute;left:22px;top:22px;font-size:54px;filter:drop-shadow(0 4px 9px #0008)}
+.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 12px;scrollbar-width:none}.tabs button{white-space:nowrap;background:#211b31;border-radius:22px;padding:9px 17px;color:#d8d1e2}.tabs button.selected{background:linear-gradient(100deg,#6b20b7,#a42bdc);color:white;box-shadow:0 4px 15px #a42bdc55}
+.section-title{font-size:17px;font-weight:800;margin:14px 2px}.room-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.room-card{background:#171225;border:1px solid #342644;border-radius:17px;overflow:hidden;cursor:pointer}.room-cover{height:142px;display:grid;place-items:center;font-size:48px;position:relative;background:linear-gradient(135deg,#32174b,#a04479)}.room-cover.blue{background:linear-gradient(135deg,#0e4669,#2788b0)}.room-cover.gold{background:linear-gradient(135deg,#59351b,#c38a36)}.room-cover.green{background:linear-gradient(135deg,#124d48,#28a17b)}.room-cover span{position:absolute;bottom:7px;right:8px;background:#0008;border-radius:12px;padding:4px 8px;font-size:11px}.room-info{padding:9px}.room-info b{font-size:13px;display:block;margin-bottom:6px}.sub{font-size:11px;color:var(--muted)}
+.post{padding:14px 0;border-bottom:1px solid #30243e}.post-head{display:flex;align-items:center;gap:9px}.avatar{width:43px;height:43px;border-radius:50%;background:linear-gradient(135deg,#f6c36a,#9b28e8);display:grid;place-items:center;font-size:21px;flex:none;overflow:hidden}.avatar img,.profile-cover img,.post-media img{width:100%;height:100%;object-fit:cover}.post-media{margin:12px 0;border-radius:15px;overflow:hidden;background:#1c1530;max-height:360px;display:grid;place-items:center}.post-media img,.post-media video{max-width:100%;max-height:360px}.post-actions{display:flex;gap:22px;color:#c9bfd5;font-size:13px}.post-actions button{background:none;padding:4px}
+.game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.game{background:linear-gradient(145deg,#291449,#54228b);border:1px solid #7344a0;border-radius:16px;min-height:112px;padding:12px 5px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:7px}.game .emoji{font-size:36px}.game b{font-size:12px}.banner{border-radius:15px;padding:17px;margin:15px 0;background:linear-gradient(100deg,#a43be2,#4b1c9d);font-weight:bold;text-align:center}
+.empty{padding:60px 10px;text-align:center;color:var(--muted)}.empty .emoji{font-size:56px;margin-bottom:12px}
+.profile-head{border-radius:20px;background:linear-gradient(140deg,#24113f,#10091f);padding:16px;margin-bottom:14px}.profile-cover{height:145px;border-radius:15px;background:linear-gradient(120deg,#46205d,#9d45aa);display:grid;place-items:center;font-size:48px;overflow:hidden}.profile-row{display:flex;align-items:center;gap:12px;margin-top:-28px;padding:0 12px;position:relative}.profile-row .avatar{width:76px;height:76px;border:3px solid #d5a5ff}.profile-stats{display:flex;justify-content:space-around;text-align:center;padding:18px 0 4px}.profile-stats b{display:block;font-size:20px}.wallets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.wallet{background:linear-gradient(130deg,#29205a,#21162f);border:1px solid #43315d;border-radius:16px;padding:16px;text-align:center}.wallet b{display:block;font-size:19px;margin-top:5px}.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#171322;padding:16px;border-radius:18px}.menu-item{text-align:center;color:#cfc5db;font-size:12px;cursor:pointer}.menu-item .ico{width:54px;height:54px;margin:auto auto 7px;border-radius:17px;background:#29213a;display:grid;place-items:center;font-size:26px}
+.bottom{position:fixed;z-index:30;bottom:0;left:50%;transform:translateX(-50%);width:min(760px,100%);height:76px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;align-items:center;background:linear-gradient(180deg,#9c5b20,#5a270d);border-top:3px solid #e8b46b;box-shadow:0 -5px 24px #0008}.navbtn{background:none;display:flex;flex-direction:column;align-items:center;gap:3px;color:#f3d4a3;font-size:10px;min-width:52px}.navbtn .navico{font-size:24px;line-height:26px;filter:drop-shadow(0 2px 2px #321)}.navbtn.active{color:white}.navbtn.active .navico{transform:translateY(-3px);filter:drop-shadow(0 0 8px #ffd88a)}
+.btn{background:linear-gradient(100deg,#7d12d9,#c12be8);border-radius:25px;padding:11px 18px;font-weight:bold}.btn.secondary{background:#30233f;border:1px solid #59466e}.btn.gold{background:linear-gradient(100deg,#9c511b,#f3bd62);color:#321708}.wide{width:100%}
+.field{width:100%;padding:13px 14px;border-radius:13px;background:#171126;color:white;border:1px solid #49365e;margin:6px 0 12px;outline:none}.label{font-size:13px;color:#cfc3dc}.modal-back{position:fixed;inset:0;background:#000b;z-index:60;display:none;align-items:flex-end;justify-content:center}.modal-back.show{display:flex}.sheet{width:min(760px,100%);max-height:88vh;overflow:auto;background:linear-gradient(160deg,#2c1250,#130b25);border-radius:24px 24px 0 0;padding:18px 16px 30px;border:1px solid #67408b}.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.close{background:#ffffff18;border-radius:50%;width:34px;height:34px;font-size:20px}
+.gift-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.gift{border:1px solid #51336e;border-radius:13px;background:#211532;text-align:center;padding:10px 4px;cursor:pointer}.gift .emoji{font-size:30px}.gift b{display:block;font-size:11px;margin:5px 0}.gift small{color:#f7ce75}
+.room-screen{position:fixed;inset:0;z-index:45;background:radial-gradient(ellipse at 50% 0,#51305c,#0a0714 58%);display:none;overflow:auto;padding-bottom:20px}.room-screen.show{display:block}.room-top{display:flex;justify-content:space-between;align-items:center;padding:14px}.room-stage{padding:12px 10px 18px;display:grid;grid-template-columns:repeat(5,1fr);gap:15px 6px}.seat{text-align:center;min-width:0}.seat .avatar{width:53px;height:53px;margin:auto;border:2px solid #e4b55e}.seat.locked .avatar{background:#302d3a;border:1px solid #777;color:#aaa}.seat b{display:block;font-size:10px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.seat small{color:#68e5c3;font-size:10px}.room-chat{margin:8px 14px 100px;background:#100b1dbb;border-radius:15px;padding:12px;min-height:70px;color:#d9cfe4;font-size:13px}.room-toolbar{position:fixed;bottom:0;left:0;right:0;background:#130d20;border-top:1px solid #4a315e;padding:10px;display:flex;justify-content:space-around;align-items:center}.tool{background:#2a1c3c;border-radius:14px;padding:10px 12px;text-align:center;font-size:12px}.login{min-height:calc(100vh - 80px);display:flex;flex-direction:column;justify-content:space-between;padding:24px 16px 30px;text-align:center}.login-art{margin:20px auto 10px;width:220px;height:230px;border-radius:45% 45% 30% 30%;background:radial-gradient(circle at 50% 45%,#f05be9,#7b20cb 38%,#291143 70%);display:grid;place-items:center;font-size:90px;box-shadow:0 0 55px #a522eb88}.login-actions{display:grid;gap:12px}.socials{display:flex;justify-content:center;gap:22px;margin:12px}.small-note{font-size:11px;color:#b7a9c5;line-height:1.8}
+@media(min-width:600px){.room-cover{height:180px}.room-grid{gap:16px}.page{padding:18px 20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand">✦ <b>صعيدي</b> لايف</div><div class="top-actions"><span class="pill" id="coinTop">🪙 111</span><button class="iconbtn" onclick="openPage('profile')">👤</button></div></header>
 
+<section class="page active" id="login">
+ <div class="login">
+  <div><div class="brand" style="font-size:29px">✦ صعيدي لايف ✦</div><div class="login-art">🎙️🎧</div><h2>أهلاً بيك في صعيدي لايف</h2><p class="sub">مكانك للصوت والصحبة والهدايا</p></div>
+  <div class="login-actions"><button class="btn wide" onclick="demoLogin()">🌐 تسجيل الدخول باستخدام Google</button><button class="btn secondary wide" onclick="phoneLogin()">📱 تسجيل الدخول برقم الهاتف</button><div class="socials"><button class="iconbtn" onclick="toast('تسجيل Facebook يحتاج ربط مزود الدخول')">f</button><button class="iconbtn" onclick="toast('تسجيل Snapchat يحتاج ربط مزود الدخول')">👻</button><button class="iconbtn" onclick="toast('تسجيل TikTok يحتاج ربط مزود الدخول')">♪</button></div><div class="small-note">بالمتابعة أنت توافق على شروط الخدمة وسياسة الخصوصية.</div><button class="btn gold wide" onclick="demoLogin()">دخول تجريبي للمعاينة</button></div>
+ </div>
+</section>
+
+<section class="page" id="home">
+ <div class="hero"><h2>صعيدي لايف 🌟</h2><p>أهلاً بيك.. اختار غرفتك وابدأ الحكاية</p><div class="orb">🎙️</div></div>
+ <div class="tabs" id="roomFilters"><button class="selected" onclick="filterRooms(this,'الكل')">الكل</button><button onclick="filterRooms(this,'حديثاً')">حديثاً</button><button onclick="filterRooms(this,'PK')">PK</button><button onclick="filterRooms(this,'Co-host')">Co-host</button><button onclick="filterRooms(this,'مكالمة')">مكالمة</button></div>
+ <div class="section-title">الغرف النشطة 🔥</div><div class="room-grid" id="roomGrid"></div>
+</section>
+
+<section class="page" id="posts">
+ <div class="section-title">المنشورات العامة</div><button class="btn wide" onclick="document.getElementById('postFile').click()">＋ إضافة منشور من الهاتف</button><input id="postFile" type="file" accept="image/*,video/*" hidden onchange="addPost(this)">
+ <textarea class="field" id="postText" rows="2" placeholder="اكتب منشورك..."></textarea>
+ <div id="postList"></div>
+</section>
+
+<section class="page" id="games">
+ <div class="hero"><h2>Fun Game 🎮</h2><p>مركز الألعاب والتحديات</p><div class="orb">🕹️</div></div>
+ <div class="wallets"><div class="wallet">🎟️ نقاط الاستبدال<b>0</b></div><div class="wallet">🪙 Xcoins<b id="gameCoins">111</b></div></div>
+ <div class="section-title">مركز الألعاب</div><div class="game-grid" id="gameGrid"></div>
+ <div class="banner">⭐ LUCKY STAR — تحديات وحظ وجوائز</div>
+ <div class="section-title">اللعب في الغرف</div><div class="room-grid" id="gameRooms"></div>
+</section>
+
+<section class="page" id="messages">
+ <div class="section-title">الأخبار والرسائل</div>
+ <div class="menu-grid">
+  <div class="menu-item" onclick="toast('قائمة الزوار')"><div class="ico">👤</div>الزوار</div>
+  <div class="menu-item" onclick="toast('لا توجد إشعارات جديدة')"><div class="ico">🔔</div>إشعار</div>
+  <div class="menu-item" onclick="toast('النشاط والتفاعلات')"><div class="ico">📣</div>نشاط</div>
+  <div class="menu-item" onclick="toast('طلبات الصداقة')"><div class="ico">🟢</div>تقدم بطلبك</div>
+ </div>
+ <div class="section-title">المحادثات</div><div id="chatList"></div>
+ <div class="empty" id="noChats"><div class="emoji">💌</div>ابدأ محادثة من صفحة أحد الأعضاء</div>
+</section>
+
+<section class="page" id="profile">
+ <div class="profile-head">
+  <div class="profile-cover" id="coverView">🌌 صعيدي لايف</div>
+  <div class="profile-row"><div class="avatar" id="avatarView">👤</div><div style="flex:1"><b id="profileName">ضيف صعيدي</b><div class="sub">ID: <span id="profileId">16967020</span> · 🇪🇬</div></div><button class="iconbtn" onclick="openEdit()">✏️</button></div>
+  <div class="profile-stats"><div><b id="fans">1</b><span class="sub">المعجبون</span></div><div><b>7</b><span class="sub">تم تابع</span></div><div><b>1</b><span class="sub">الأصدقاء</span></div></div>
+ </div>
+ <div class="wallets"><div class="wallet">💎 Diamonds<b>0</b></div><div class="wallet">🪙 Xcoins<b id="profileCoins">111</b></div></div>
+ <div class="banner" onclick="toast('صفحة الوكالة — تحتاج إعداد نظام الوكلاء')">👑 انضم إلى الوكالة وكن مذيعاً</div>
+ <div class="menu-grid">
+  <div class="menu-item" onclick="openFeature('المجموعة')"><div class="ico">👥</div>مجموعة</div>
+  <div class="menu-item" onclick="openFeature('مستوى')"><div class="ico">🛡️</div>مستوى</div>
+  <div class="menu-item" onclick="openFeature('Noble')"><div class="ico">👑</div>Noble</div>
+  <div class="menu-item" onclick="openFeature('مركز VIP')"><div class="ico">💛</div>مركز VIP</div>
+  <div class="menu-item" onclick="openPage('games')"><div class="ico">🎮</div>مركز الألعاب</div>
+  <div class="menu-item" onclick="openFeature('الحقيبة')"><div class="ico">🧳</div>الحقيبة</div>
+  <div class="menu-item" onclick="openFeature('المتجر')"><div class="ico">🛍️</div>المتجر</div>
+  <div class="menu-item" onclick="openFeature('العلاقة')"><div class="ico">💞</div>العلاقة</div>
+  <div class="menu-item" onclick="openFeature('LUDO')"><div class="ico">🎲</div>LUDO</div>
+ </div>
+ <div class="banner" onclick="openFeature('مضاعفات VIP')">✨ زيادة نقاط الخبرة VIP بمضاعف ×8</div>
+ <div class="menu-grid" style="grid-template-columns:1fr">
+  <div class="menu-item" onclick="openFeature('غرفتي')"><div class="ico">🏠</div>غرفتي</div>
+  <div class="menu-item" onclick="openFeature('بطاقة صعيدي لايف')"><div class="ico">🪪</div>بطاقة صعيدي لايف الخاصة بي</div>
+  <div class="menu-item" onclick="openFeature('خدمة العملاء')"><div class="ico">🎧</div>خدمة العملاء</div>
+  <div class="menu-item" onclick="openFeature('الإعدادات')"><div class="ico">⚙️</div>الإعدادات</div>
+ </div>
+</section>
+</div>
+
+<nav class="bottom" id="bottomNav" style="display:none">
+ <button class="navbtn active" data-page="home" onclick="openPage('home')"><span class="navico">🏠</span>الرئيسية</button>
+ <button class="navbtn" data-page="posts" onclick="openPage('posts')"><span class="navico">📝</span>المنشورات</button>
+ <button class="navbtn" data-page="games" onclick="openPage('games')"><span class="navico">🎲</span>الألعاب</button>
+ <button class="navbtn" data-page="messages" onclick="openPage('messages')"><span class="navico">✉️</span>الرسائل</button>
+ <button class="navbtn" data-page="profile" onclick="openPage('profile')"><span class="navico">👤</span>حسابي</button>
+</nav>
+
+<div class="room-screen" id="roomScreen">
+ <div class="room-top"><button class="iconbtn" onclick="leaveRoom()">×</button><div><b id="roomTitle">سهرة صعيدي</b><div class="sub">غرفة صوتية · <span id="roomCount">12</span> متصل</div></div><button class="iconbtn" onclick="openRoomTools()">⋯</button></div>
+ <div class="hero" style="margin:0 12px 8px;text-align:center"><h2>🎙️ أهلاً بيكم في الغرفة</h2><p>احترم الجميع واستمتع بوقتك</p></div>
+ <div class="room-stage" id="seatGrid"></div>
+ <div class="room-chat" id="roomChat">💬 المحادثة العامة<br><span class="sub">أهلاً وسهلاً بكل الموجودين</span></div>
+ <div class="room-toolbar">
+  <button class="tool" onclick="toggleMic(this)">🎤<br>المايك</button>
+  <button class="tool" onclick="openGifts()">🎁<br>الهدايا</button>
+  <button class="tool" onclick="openRoomTools()">✨<br>المزيد</button>
+  <button class="tool" onclick="toast('قائمة الأعضاء')">👥<br>الأعضاء</button>
+  <button class="tool" onclick="leaveRoom()">🚪<br>خروج</button>
+ </div>
+</div>
+
+<div class="modal-back" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><div class="sheet-head"><b id="modalTitle">التفاصيل</b><button class="close" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div>
+<div id="toast" style="position:fixed;z-index:100;bottom:90px;left:50%;transform:translateX(-50%);background:#241536;border:1px solid #76519b;padding:11px 17px;border-radius:20px;display:none;max-width:90%;text-align:center;font-size:13px"></div>
+
+<script>
+const rooms=[
+ {name:'سهرة صعيدي 🇪🇬',host:'محمد الصعيدي',count:552,emoji:'👑',color:'gold',type:'حديثاً'},
+ {name:'لمة الأحباب ❤️',host:'أميرة',count:1627,emoji:'🌹',color:'blue',type:'PK'},
+ {name:'قعدة رايقة',host:'أبو أحمد',count:83,emoji:'🎧',color:'green',type:'Co-host'},
+ {name:'ضحك وسوالف',host:'نور',count:243,emoji:'🎤',color:'',type:'مكالمة'},
+ {name:'نجوم الليل ✨',host:'سيف',count:219,emoji:'🌙',color:'blue',type:'حديثاً'},
+ {name:'أصحاب العمر',host:'ليلى',count:77,emoji:'💜',color:'',type:'الكل'}
+];
+const games=[['🎣','Fishing'],['🚀','Crash'],['🐱','Greedy Cat'],['⚡','Lucky Olympus'],['🦁','Lion or Tiger'],['🐔','Chicken Cross'],['🎰','Slot Frenzy']];
+let coins=111,currentRoom=null,micOn=false,posts=[],activeFilter='الكل';
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
+function demoLogin(){document.getElementById('login').classList.remove('active');document.getElementById('bottomNav').style.display='flex';openPage('home');toast('أهلاً بيك في المعاينة التجريبية')}
+function phoneLogin(){const n=prompt('اكتب رقم هاتفك');if(n)toast('واجهة تسجيل الهاتف جاهزة للربط بخدمة التحقق')}
+function openPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='home')renderRooms();if(id==='games')renderGames();if(id==='posts')renderPosts()}
+function renderRooms(){const list=rooms.filter(r=>activeFilter==='الكل'||r.type===activeFilter);document.getElementById('roomGrid').innerHTML=list.map((r,i)=>`<div class="room-card" onclick="enterRoom(${rooms.indexOf(r)})"><div class="room-cover ${r.color}">${r.emoji}<span>🔥 ${r.count}</span></div><div class="room-info"><b>${r.name}</b><span class="sub">${r.host} · 🎙️ ${r.type}</span></div></div>`).join('')}
+function filterRooms(btn,f){activeFilter=f;document.querySelectorAll('#roomFilters button').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');renderRooms()}
+function renderGames(){document.getElementById('gameGrid').innerHTML=games.map(g=>`<button class="game" onclick="playGame('${g[1]}')"><span class="emoji">${g[0]}</span><b>${g[1]}</b></button>`).join('');document.getElementById('gameRooms').innerHTML=rooms.slice(0,2).map((r,i)=>`<div class="room-card" onclick="enterRoom(${i})"><div class="room-cover ${r.color}">${r.emoji}</div><div class="room-info"><b>${r.name}</b><span class="sub">دخول غرفة اللعب · ${r.count} لاعب</span></div></div>`).join('')}
+function playGame(name){showModal(name,`<div class="empty"><div class="emoji">🎮</div><b>${name}</b><p>واجهة اللعبة التجريبية جاهزة للتوصيل بمحرك اللعبة ونظام النقاط.</p><button class="btn" onclick="toast('اللعبة تحتاج ربط خادم الألعاب قبل اللعب بأموال أو جوائز');closeModal()">دخول اللعبة</button></div>`)}
+function enterRoom(i){currentRoom=rooms[i];document.getElementById('roomTitle').textContent=currentRoom.name;document.getElementById('roomCount').textContent=currentRoom.count;document.getElementById('seatGrid').innerHTML=Array.from({length:15},(_,n)=>`<div class="seat ${n===7||n===8||n===9?'locked':''}"><div class="avatar">${n===7||n===8||n===9?'🔒':['👑','🌹','🎧','🦅','💎','🌙','🧿','🔒','🔒','🔒','🦁','🌸','⭐','🎤','💜'][n]}</div><b>${n===7||n===8||n===9?'مقعد مغلق':['محمد','أميرة','سيف','نور','ليلى','أحمد','مريم','','','','علي','هبة','ملك','حسن','رنا'][n]}</b><small>${n===7||n===8||n===9?'':'مستوى '+(20+n)}</small></div>`).join('');document.getElementById('roomScreen').classList.add('show')}
+function leaveRoom(){document.getElementById('roomScreen').classList.remove('show')}
+function toggleMic(btn){micOn=!micOn;btn.innerHTML=micOn?'🎙️<br>المايك مفتوح':'🎤<br>المايك';toast(micOn?'تم تشغيل حالة المايك محلياً':'تم إغلاق المايك')}
+function openGifts(){showModal('صندوق الهدايا',`<div class="tabs"><button class="selected">رائج</button><button>عادي</button><button>VIP</button><button>محظوظ</button><button>حقيبة</button></div><div class="gift-grid">${[['🌹','وردة',50],['🎂','كيكة',100],['🎁','صندوق حب',200],['💝','هدية حب',500],['🏰','قلعة',3000],['🚀','صاروخ',6000],['🐉','تنين',15000],['💎','جوهرة',30000],['🍀','حقيبة الحظ',0],['✨','هدية محظوظة',1000],['👑','تاج VIP',5000],['🌟','نجمة',8000]].map((g,i)=>`<div class="gift" onclick="selectGift('${g[1]}',${g[2]})"><div class="emoji">${g[0]}</div><b>${g[1]}</b><small>${g[2]||'حظ'} 🪙</small></div>`).join('')}</div><p class="sub">رصيدك: <b id="giftBalance">${coins}</b> 🪙</p>`)}
+function selectGift(name,cost){if(cost>coins){toast('رصيد العملات غير كافٍ');return}coins-=cost;syncCoins();document.getElementById('roomChat').innerHTML+=`<br>🎁 تم إرسال ${name} بنجاح`;toast('تم إرسال '+name+' تجريبياً');closeModal()}
+function openRoomTools(){showModal('أدوات الغرفة',`<div class="menu-grid">${[['🎡','Lottery'],['🕹️','مركز الألعاب'],['🧧','ظرف أحمر'],['🎉','تحية'],['🔊','المايك مفتوح'],['↗️','مشاركة'],['✨','مؤثر بصري'],['⚠️','إبلاغ'],['🚩','نشاط'],['🛍️','متجر']].map(x=>`<div class="menu-item" onclick="openFeature('${x[1]}')"><div class="ico">${x[0]}</div>${x[1]}</div>`).join('')}</div>`)}
+function openFeature(name){showModal(name,`<div class="empty"><div class="emoji">✨</div><b>${name}</b><p>القسم مضاف في واجهة صعيدي لايف. تفعيل الخدمة الفعلية يحتاج ربط قاعدة البيانات والصلاحيات المناسبة.</p><button class="btn secondary" onclick="closeModal()">رجوع</button></div>`)}
+function showModal(title,body){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function syncCoins(){['coinTop','gameCoins','profileCoins'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=id==='coinTop'?'🪙 '+coins:coins});}
+function addPost(input){const file=input.files[0];if(!file)return;const text=document.getElementById('postText').value;const url=URL.createObjectURL(file);posts.unshift({url,type:file.type.startsWith('video')?'video':'image',text});input.value='';document.getElementById('postText').value='';renderPosts()}
+function renderPosts(){const el=document.getElementById('postList');el.innerHTML=posts.map((p,i)=>`<article class="post"><div class="post-head"><div class="avatar">👤</div><div><b>${escapeHtml(localStorage.getItem('saeediName')||'ضيف صعيدي')}</b><div class="sub">الآن · 🇪🇬</div></div></div>${p.text?`<p>${escapeHtml(p.text)}</p>`:''}<div class="post-media">${p.type==='video'?`<video src="${p.url}" controls></video>`:`<img src="${p.url}">`}</div><div class="post-actions"><button onclick="likePost(this)">♡ إعجاب</button><button onclick="toast('التعليقات تحتاج تسجيل دخول وقاعدة بيانات')">💬 تعليق</button><button onclick="toast('مشاركة المنشور')">↗ مشاركة</button></div></article>`).join('')||'<div class="empty">لا توجد منشورات بعد. أضف أول منشور لك.</div>'}
+function likePost(b){b.textContent=b.textContent.includes('♥')?'♡ إعجاب':'♥ أعجبني';}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openEdit(){showModal('تعديل الملف الشخصي',`<label class="label">الاسم</label><input class="field" id="editName" value="${escapeHtml(localStorage.getItem('saeediName')||'ضيف صعيدي')}"><label class="label">النبذة</label><textarea class="field" id="editBio" placeholder="اكتب نبذة عنك"></textarea><label class="label">صورة الحساب</label><input class="field" type="file" id="editAvatar" accept="image/*"><label class="label">صورة الغلاف</label><input class="field" type="file" id="editCover" accept="image/*"><button class="btn wide" onclick="saveProfile()">حفظ التعديلات</button>`)}
+function saveProfile(){const n=document.getElementById('editName').value.trim();if(n){localStorage.setItem('saeediName',n);document.getElementById('profileName').textContent=n}const a=document.getElementById('editAvatar').files[0],c=document.getElementById('editCover').files[0];if(a){const u=URL.createObjectURL(a);document.getElementById('avatarView').innerHTML=`<img src="${u}">`}if(c){const u=URL.createObjectURL(c);document.getElementById('coverView').innerHTML=`<img src="${u}">`}closeModal();toast('تم تحديث العرض على هذا الجهاز')}
+renderRooms();renderGames();renderPosts();
+</script>
+</body></html>
