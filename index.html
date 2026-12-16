@@ -50,4 +50,28 @@
     }
   }
 }
+{
+  "rules": {
+    "gifts": {
+      ".read": "auth != null",
+      ".write": false
+    },
+    "users": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid == $uid && !newData.child('coins').exists() && !newData.child('diamonds').exists() && !newData.child('role').exists() && !newData.child('is_banned').exists()"
+      }
+    },
+    "rooms": {
+      ".read": "auth != null",
+      "$roomId": {
+        ".write": "auth != null && (root.child('rooms/' + $roomId + '/owner_uid').val() == auth.uid || !data.exists())"
+      }
+    },
+    "transactions": {
+      ".read": "auth != null",
+      ".write": false
+    }
+  }
+}
 
