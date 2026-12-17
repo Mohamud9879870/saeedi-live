@@ -1,1 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صعيدي لايف - Saeedi Live</title>
+  <style>
+    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+    body { margin: 0; background: #0f1221; color: #fff; }
+    header {
+      background: linear-gradient(90deg, #6a11cb, #2575fc);
+      padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { font-weight: bold; font-size: 18px; }
+    .wallet { display: flex; gap: 8px; font-size: 12px; }
+    .pill {
+      background: rgba(0,0,0,0.28);
+      padding: 5px 10px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2);
+    }
+    .container { max-width: 680px; margin: 16px auto; padding: 0 12px; }
+    .card {
+      background: #191e36; border: 1px solid #2b335c;
+      border-radius: 14px; padding: 14px; margin-bottom: 14px;
+    }
+    input, button {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid #353f70; margin-top: 8px; font-size: 14px;
+    }
+    input { background: #101426; color: #fff; }
+    button {
+      background: #2575fc; color: #fff; border: none;
+      font-weight: bold; cursor: pointer;
+    }
+    button.secondary { background: #2c355e; }
+    .row { display: flex; gap: 8px; }
+    .row > * { flex: 1; }
+    .mics {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 8px; margin-top: 10px;
+    }
+    .mic {
+      background: #121629; border: 1px dashed #4a5899;
+      border-radius: 12px; padding: 10px; text-align: center; font-size: 12px;
+    }
+    .chat-box {
+      height: 180px; overflow-y: auto; background: #101426;
+      border-radius: 10px; padding: 10px; margin-top: 10px; font-size: 13px;
+    }
+    .msg { margin-bottom: 6px; padding-bottom: 5px; border-bottom: 1px solid #1e2545; }
+    .status { font-size: 12px; color: #9fb3ff; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">🎙️ صعيدي لايف</div>
+    <div class="wallet">
+      <div class="pill">🪙 كوينز: <span id="coinsVal">0</span></div>
+      <div class="pill">💎 ماس: <span id="diamondsVal">0</span></div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="card" id="authCard">
+      <h3>تسجيل الدخول / حساب جديد</h3>
+      <input id="emailInput" type="email" placeholder="البريد الإلكتروني" />
+      <input id="passInput" type="password" placeholder="كلمة المرور (6 أحرف فأكثر)" />
+      <div class="row">
+        <button id="loginBtn" type="button">دخول</button>
+        <button id="signupBtn" class="secondary" type="button">إنشاء حساب</button>
+      </div>
+      <div class="status" id="authStatus">جاهز لتسجيل الدخول...</div>
+    </div>
+
+    <div class="card" id="roomCard" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>غرفة السهرة العامة</strong>
+          <div class="status" id="userLabel">مستخدم</div>
+        </div>
+        <button id="logoutBtn" class="secondary" style="width:auto; padding:8px 12px; margin:0;" type="button">خروج</button>
+      </div>
+
+      <div class="mics" id="micsGrid"></div>
+
+      <div class="chat-box" id="chatBox"></div>
+      <div class="row">
+        <input id="msgInput" type="text" placeholder="اكتب رسالة في الغرفة..." />
+        <button id="sendMsgBtn" style="width:95px;" type="button">إرسال</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
+      signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getDatabase, ref, set, get, push, onValue
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBI2hZb96MIt-PviG4LtcPWUJ5AA5uVO7A",
+      authDomain: "saeedi-live.firebaseapp.com",
+      databaseURL: "https://saeedi-live-default-rtdb.firebaseio.com",
+      projectId: "saeedi-live",
+      storageBucket: "saeedi-live.firebasestorage.app",
+      messagingSenderId: "213285885101",
+      appId: "1:213285885101:web:0f23b7c4318615c7f12224",
+      measurementId: "G-0Y36PVVC4Q"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    const authCard = document.getElementById("authCard");
+    const roomCard = document.getElementById("roomCard");
+    const authStatus = document.getElementById("authStatus");
+    const coinsVal = document.getElementById("coinsVal");
+    const diamondsVal = document.getElementById("diamondsVal");
+    const userLabel = document.getElementById("userLabel");
+    const micsGrid = document.getElementById("micsGrid");
+    const chatBox = document.getElementById("chatBox");
+    const emailInput = document.getElementById("emailInput");
+    const passInput = document.getElementById("passInput");
+    const msgInput = document.getElementById("msgInput");
+
+    for (let i = 1; i <= 9; i++) {
+      const div = document.createElement("div");
+      div.className = "mic";
+      div.innerHTML = `🎤 مايك ${i}<br><span style="color:#8fa4ff;">متاح</span>`;
+      micsGrid.appendChild(div);
+    }
+
+    document.getElementById("loginBtn").onclick = async () => {
+      const email = emailInput.value.trim();
+      const pass = passInput.value;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (e) {
+        authStatus.textContent = "خطأ في الدخول: " + e.message;
+      }
+    };
+
+    document.getElementById("signupBtn").onclick = async () => {
+      const email = emailInput.value.trim();
+      const pass = passInput.value;
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        const uRef = ref(db, "users/" + cred.user.uid);
+        const snap = await get(uRef);
+        if (!snap.exists()) {
+          await set(uRef, {
+            name: email.split("@")[0],
+            coins: 100,
+            diamonds: 0,
+            vip: 0,
+            createdAt: Date.now()
+          });
+        }
+      } catch (e) {
+        authStatus.textContent = "خطأ في إنشاء الحساب: " + e.message;
+      }
+    };
+
+    document.getElementById("logoutBtn").onclick = () => signOut(auth);
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        authCard.style.display = "none";
+        roomCard.style.display = "block";
+        userLabel.textContent = "متصل: " + user.email;
+
+        onValue(ref(db, "users/" + user.uid), (snap) => {
+          const data = snap.val() || { coins: 0, diamonds: 0 };
+          coinsVal.textContent = data.coins ?? 0;
+          diamondsVal.textContent = data.diamonds ?? 0;
+        });
+
+        onValue(ref(db, "rooms/main/messages"), (snap) => {
+          chatBox.innerHTML = "";
+          snap.forEach((child) => {
+            const m = child.val();
+            const d = document.createElement("div");
+            d.className = "msg";
+            d.textContent = `${m.sender}: ${m.text}`;
+            chatBox.appendChild(d);
+          });
+          chatBox.scrollTop = chatBox.scrollHeight;
+        });
+
+        document.getElementById("sendMsgBtn").onclick = async () => {
+          const text = msgInput.value.trim();
+          if (!text) return;
+          await push(ref(db, "rooms/main/messages"), {
+            sender: user.email.split("@")[0],
+            text,
+            time: Date.now()
+          });
+          msgInput.value = "";
+        };
+      } else {
+        authCard.style.display = "block";
+        roomCard.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
 
